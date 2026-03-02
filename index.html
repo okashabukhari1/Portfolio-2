@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Okasha Bukhari — Developer</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── Hero ──────────────────────────────────────── */
+#hero {
+  height: 100vh; display: flex; flex-direction: column;
+  justify-content: center; 
+  padding: 40px 48px 0;
+  position: relative; 
+  z-index: 1;
+}
+.hero-badge {
+  font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid rgba(0,245,196,.3);
+  display: inline-block; padding: 6px 16px; margin-bottom: 36px;
+  opacity: 0; animation: fadeUp .8s .3s forwards;
+}
+.hero-name {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(4rem, 11vw, 10rem);
+  font-weight: 800; line-height: .88; letter-spacing: -.05em;
+  opacity: 0; animation: fadeUp .8s .5s forwards;
+}
+.hero-name .solid { display: block; color: var(--text); }
+.hero-name .outline {
+  display: block;
+  -webkit-text-stroke: 1.5px var(--accent); color: transparent;
+}
+.hero-sub {
+  margin-top: 36px; font-size: .83rem; color: var(--muted);
+  max-width: 460px; line-height: 1.9;
+  opacity: 0; animation: fadeUp .8s .7s forwards;
+}
+.hero-cta {
+  margin-top: 48px; display: flex; gap: 16px; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp .8s .9s forwards;
+}
+.scroll-hint {
+  position: absolute; bottom: 38px; left: 48px;
+  display: flex; align-items: center; gap: 14px;
+  color: var(--muted); font-size: .62rem;
+  letter-spacing: .18em; text-transform: uppercase;
+  opacity: 0; animation: fadeUp .8s 1.2s forwards;
+}
+.scroll-line {
+  width: 60px; height: 1px; background: var(--muted);
+  animation: growLine 1.6s 1.6s ease-out forwards;
+  transform-origin: left; transform: scaleX(0);
+}
+@keyframes growLine { to { transform:scaleX(1); } }
+
+/* ── Stats strip ──────────────────────────────── */
+.stats-strip {
+  position: relative; z-index: 1;
+  display: flex; border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.stat {
+  flex: 1; padding: 36px 48px;
+  border-right: 1px solid var(--border);
+  transition: background .3s;
+}
+.stat:last-child { border-right: none; }
+.stat:hover { background: rgba(0,245,196,.03); }
+.stat-num {
+  font-family: 'Syne', sans-serif; font-size: 2.8rem;
+  font-weight: 800; color: var(--accent); display: block;
+}
+.stat-label {
+  font-size: .68rem; color: var(--muted);
+  letter-spacing: .1em; text-transform: uppercase; margin-top: 4px;
+}
+
+/* ── Services grid ────────────────────────────── */
+.services {
+  position: relative; z-index: 1;
+  padding: 100px 48px;
+}
+.services-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 56px;
+}
+.service-card {
+  background: var(--bg); padding: 44px;
+  position: relative; overflow: hidden;
+  transition: background .4s;
+}
+.service-card::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; height: 2px; width: 0;
+  background: var(--accent); transition: width .5s;
+}
+.service-card:hover { background: #080d18; }
+.service-card:hover::after { width: 100%; }
+.service-num {
+  font-size: .62rem; color: var(--muted);
+  letter-spacing: .16em; margin-bottom: 28px;
+}
+.service-icon {
+  font-size: 1.8rem; margin-bottom: 20px; display: block;
+  animation: float 4s ease-in-out infinite;
+}
+.service-card:nth-child(2) .service-icon { animation-delay: -.8s; }
+.service-card:nth-child(3) .service-icon { animation-delay: -1.6s; }
+.service-title {
+  font-family: 'Syne', sans-serif; font-size: 1.15rem;
+  font-weight: 700; margin-bottom: 14px;
+  transition: color .3s;
+}
+.service-card:hover .service-title { color: var(--accent); }
+.service-desc { font-size: .75rem; color: var(--muted); line-height: 1.85; }
+
+/* ── CTA band ─────────────────────────────────── */
+.cta-band {
+  position: relative; z-index: 1;
+  padding: 100px 48px; text-align: center;
+  border-top: 1px solid var(--border);
+}
+.cta-glow {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 500px; height: 400px;
+  background: radial-gradient(circle, rgba(0,245,196,.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 800; letter-spacing: -.04em; margin-bottom: 24px;
+}
+.cta-title .outline { -webkit-text-stroke: 1px var(--accent); color: transparent; }
+.cta-sub { color: var(--muted); font-size: .83rem; margin-bottom: 44px; line-height: 1.8; }
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 860px) {
+  #hero { padding: 0 24px; }
+  .hero-name { font-size: clamp(3.5rem, 18vw, 6rem); }
+  .scroll-hint { left: 24px; }
+  .stats-strip { flex-direction: column; }
+  .stat { border-right: none; border-bottom: 1px solid var(--border); padding: 28px 24px; }
+  .services { padding: 72px 24px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .cta-band { padding: 72px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">OB/</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="status"><div class="status-dot"></div>Available for hire</div>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html">Projects</a>
+  <a href="skills.html">Skills</a>
+  <a href="experience.html">Experience</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <div class="hero-badge">// Full-Stack Developer</div>
+    <h1 class="hero-name">
+      <span class="solid">Okasha</span>
+      <span class="outline">Bukhari</span>
+    </h1>
+    <p class="hero-sub">
+      I engineer high-performance digital products that live at the
+      intersection of design and systems thinking. Clean code. Bold ideas. Real impact.
+    </p>
+    <div class="hero-cta">
+      <a href="projects.html" class="btn btn-primary">View My Work →</a>
+      <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat">
+    <span class="stat-num" data-count="50" data-suffix="+">0+</span>
+    <span class="stat-label">Projects Shipped</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num" data-count="5" data-suffix="+">0+</span>
+    <span class="stat-label">Years Experience</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num" data-count="30" data-suffix="+">0+</span>
+    <span class="stat-label">Happy Clients</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num" data-count="99" data-suffix="%">0%</span>
+    <span class="stat-label">Code Quality</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="reveal">
+    <div class="section-tag">// What I Do</div>
+    <h2 class="section-title">Building end-to-end<br>digital experiences.</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <span class="service-icon">⚡</span>
+      <div class="service-title">Full-Stack Development</div>
+      <p class="service-desc">From RESTful APIs to reactive frontends — I architect and build complete web systems that scale, combining modern frameworks with solid engineering principles.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <span class="service-icon">🎨</span>
+      <div class="service-title">UI/UX Engineering</div>
+      <p class="service-desc">Translating design into pixel-perfect, accessible, and performant interfaces. Every animation, spacing, and interaction is crafted with intention.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <span class="service-icon">☁️</span>
+      <div class="service-title">Cloud & DevOps</div>
+      <p class="service-desc">Containerized deployments, CI/CD pipelines, and scalable AWS/GCP infrastructure. I ensure your app is always fast, secure, and up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="cta-glow"></div>
+  <div class="reveal">
+    <div class="section-tag" style="margin-bottom:20px">// Ready?</div>
+    <h2 class="cta-title">Let's make<br>something <span class="outline">great.</span></h2>
+    <p class="cta-sub">
+      Have a project in mind? I'm currently open to new<br>
+      freelance and full-time opportunities.
+    </p>
+    <a href="contact.html" class="btn btn-primary">Start a Conversation →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 <span>Okasha Bukhari</span></div>
+  <nav class="footer-nav">
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="skills.html">Skills</a>
+    <a href="experience.html">Experience</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div>Built with ☕ & code</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="shared.js"></script>
+</body>
+</html>

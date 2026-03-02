@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Okasha Bukhari</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.filters {
+  position: relative; z-index:1;
+  padding: 40px 48px 0;
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 8px 20px; font-family:'JetBrains Mono',monospace;
+  font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+  background:transparent; color:var(--muted);
+  border:1px solid var(--border); cursor:none;
+  transition:all .25s;
+}
+.filter-btn:hover, .filter-btn.active {
+  color:var(--accent); border-color:rgba(0,245,196,.4);
+  background:rgba(0,245,196,.04);
+}
+
+.projects-section {
+  position:relative; z-index:1;
+  padding:48px 48px 100px;
+}
+.projects-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1px; background:var(--border); border:1px solid var(--border);
+}
+.project-card {
+  background:var(--bg); padding:40px;
+  position:relative; overflow:hidden; transition:background .4s;
+}
+.project-card::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(0,245,196,.05),rgba(123,97,255,.04));
+  opacity:0; transition:opacity .4s;
+}
+.project-card:hover::before { opacity:1; }
+.project-card:hover { background:#080d18; }
+
+.project-num { font-size:.6rem; color:var(--muted); letter-spacing:.15em; margin-bottom:28px; }
+
+.project-icon {
+  width:50px; height:50px; margin-bottom:20px;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--border); font-size:1.5rem;
+  transition:all .3s; border-radius:2px;
+}
+.project-card:hover .project-icon {
+  border-color:var(--accent); box-shadow:0 0 20px rgba(0,245,196,.2);
+}
+
+.project-title {
+  font-family:'Syne',sans-serif; font-size:1.15rem; font-weight:700;
+  margin-bottom:10px; transition:color .3s;
+}
+.project-card:hover .project-title { color:var(--accent); }
+
+.project-desc { font-size:.73rem; color:var(--muted); line-height:1.85; margin-bottom:24px; }
+
+.project-tags { display:flex; flex-wrap:wrap; gap:8px; }
+.tag {
+  font-size:.62rem; letter-spacing:.06em;
+  padding:4px 10px; border:1px solid var(--border);
+  color:var(--muted); transition:all .3s;
+}
+.project-card:hover .tag { border-color:rgba(0,245,196,.3); color:var(--accent); }
+
+.project-arrow {
+  position:absolute; top:40px; right:40px;
+  width:34px; height:34px; border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--muted); transition:all .35s; text-decoration:none;
+  font-size:.95rem;
+}
+.project-card:hover .project-arrow {
+  border-color:var(--accent); color:var(--accent);
+  transform:rotate(45deg); box-shadow:0 0 14px rgba(0,245,196,.3);
+}
+
+.featured-badge {
+  position:absolute; top:0; right:80px;
+  font-size:.58rem; letter-spacing:.12em; text-transform:uppercase;
+  background:var(--accent); color:var(--bg);
+  padding:4px 12px;
+}
+
+/* Featured project (full width) */
+.project-card.featured {
+  grid-column: span 3;
+  display: grid; grid-template-columns: 1.2fr 1fr;
+  gap: 48px; padding: 56px;
+}
+.featured-left .project-num { margin-bottom:20px; }
+.featured-visual {
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(0,245,196,.03); border:1px solid var(--border);
+  border-radius:4px; font-size:4rem; min-height:220px;
+  transition:all .4s; position:relative; overflow:hidden;
+}
+.featured-visual::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 50%, rgba(0,245,196,.1), transparent 70%);
+  opacity:0; transition:opacity .4s;
+}
+.project-card.featured:hover .featured-visual::before { opacity:1; }
+
+/* GitHub link */
+.github-cta {
+  position:relative; z-index:1; padding:0 48px 80px;
+  text-align:center;
+}
+
+@media(max-width:860px){
+  .filters { padding:32px 24px 0; }
+  .projects-section { padding:40px 24px 80px; }
+  .projects-grid { grid-template-columns:1fr; }
+  .project-card.featured { grid-column:span 1; grid-template-columns:1fr; }
+  .github-cta { padding:0 24px 64px; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="bg-canvas"></canvas>
+
+<nav>
+  <a href="index.html" class="logo">OB/</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="status"><div class="status-dot"></div>Available for hire</div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="about.html">About</a>
+  <a href="projects.html">Projects</a><a href="skills.html">Skills</a>
+  <a href="experience.html">Experience</a><a href="contact.html">Contact</a>
+</div>
+
+<div class="page">
+  <div class="page-hero reveal">
+    <div class="section-tag">// 02 — Selected Work</div>
+    <h1 class="page-hero-title">Projects that<br>made it <span class="outline">live.</span></h1>
+    <p class="page-hero-sub">A curated selection of work — from SaaS platforms to open-source tools. Each built with intention.</p>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters reveal">
+    <button class="filter-btn active" onclick="filter(this,'all')">All</button>
+    <button class="filter-btn" onclick="filter(this,'fullstack')">Full-Stack</button>
+    <button class="filter-btn" onclick="filter(this,'frontend')">Frontend</button>
+    <button class="filter-btn" onclick="filter(this,'backend')">Backend</button>
+    <button class="filter-btn" onclick="filter(this,'ai')">AI / ML</button>
+    <button class="filter-btn" onclick="filter(this,'oss')">Open Source</button>
+  </div>
+
+  <!-- Projects Grid -->
+  <div class="projects-section">
+    <div class="projects-grid" id="grid">
+
+      <!-- Featured -->
+      <div class="project-card featured reveal" data-cat="fullstack">
+        <div class="featured-badge">Featured</div>
+        <div class="featured-left">
+          <div class="project-num">001 / FEATURED</div>
+          <a href="#" class="project-arrow" style="position:static;margin-bottom:20px;display:inline-flex">↗</a>
+          <div class="project-title" style="font-size:1.5rem">SaaS Dashboard Platform</div>
+          <p class="project-desc">A production-grade multi-tenant SaaS platform featuring real-time analytics, role-based access control, granular permissions, subscription billing with Stripe, and an in-app notification system. Built to scale from 10 to 100k users without infrastructure changes.</p>
+          <div class="project-tags">
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Stripe</span>
+            <span class="tag">AWS</span>
+            <span class="tag">Redis</span>
+          </div>
+        </div>
+        <div class="featured-visual">🚀</div>
+      </div>
+
+      <div class="project-card reveal" data-cat="ai">
+        <div class="project-num">002</div>
+        <div class="project-icon">🤖</div>
+        <a href="#" class="project-arrow">↗</a>
+        <div class="project-title">AI Content Generator</div>
+        <p class="project-desc">Full-stack AI writing tool with streaming responses, custom prompt templates, tone controls, and team workspaces. 300+ active users.</p>
+        <div class="project-tags">
+          <span class="tag">Next.js</span><span class="tag">OpenAI</span>
+          <span class="tag">Vercel</span><span class="tag">Redis</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="fullstack">
+        <div class="project-num">003</div>
+        <div class="project-icon">📦</div>
+        <a href="#" class="project-arrow">↗</a>
+        <div class="project-title">E-Commerce Engine</div>
+        <p class="project-desc">High-performance e-commerce backend handling 10k+ concurrent users, real-time inventory management and live order tracking.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">FastAPI</span>
+          <span class="tag">Docker</span><span class="tag">AWS</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="fullstack">
+        <div class="project-num">004</div>
+        <div class="project-icon">💬</div>
+        <a href="#" class="project-arrow">↗</a>
+        <div class="project-title">Real-Time Chat App</div>
+        <p class="project-desc">WebSocket-powered messaging with end-to-end encryption, file sharing, reactions, and support for 1000+ concurrent rooms.</p>
+        <div class="project-tags">
+          <span class="tag">Socket.io</span><span class="tag">React</span>
+          <span class="tag">MongoDB</span><span class="tag">JWT</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="backend">
+        <div class="project-num">005</div>
+        <div class="project-icon">📊</div>
+        <a href="#" class="project-arrow">↗</a>
+        <div class="project-title">DevOps Monitor</div>
+        <p class="project-desc">Infrastructure dashboard with custom alerting, log aggregation, deployment pipeline visualization and Slack integrations.</p>
+        <div class="project-tags">
+          <span class="tag">TypeScript</span><span class="tag">GraphQL</span>
+          <span class="tag">InfluxDB</span><span class="tag">K8s</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="oss">
+        <div class="project-num">006</div>
+        <div class="project-icon">🌐</div>
+        <a href="#" class="project-arrow">↗</a>
+        <div class="project-title">Open Source CLI Tool</div>
+        <p class="project-desc">Developer productivity CLI with 2k+ GitHub stars. Automates project scaffolding with smart template detection and config inheritance.</p>
+        <div class="project-tags">
+          <span class="tag">Node.js</span><span class="tag">Commander.js</span>
+          <span class="tag">npm</span><span class="tag">CI/CD</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="frontend">
+        <div class="project-num">007</div>
+        <div class="project-icon">🎨</div>
+        <a href="#" class="project-arrow">↗</a>
+        <div class="project-title">Design System</div>
+        <p class="project-desc">Component library with 60+ components, dark/light themes, accessibility-first, Storybook docs, and Figma token integration.</p>
+        <div class="project-tags">
+          <span class="tag">React</span><span class="tag">Storybook</span>
+          <span class="tag">Radix UI</span><span class="tag">CSS Vars</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="ai">
+        <div class="project-num">008</div>
+        <div class="project-icon">🧠</div>
+        <a href="#" class="project-arrow">↗</a>
+        <div class="project-title">RAG Knowledge Base</div>
+        <p class="project-desc">Retrieval-augmented generation system for internal knowledge management. Supports PDF, Notion, and Confluence ingestion.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">LangChain</span>
+          <span class="tag">Pinecone</span><span class="tag">FastAPI</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="backend">
+        <div class="project-num">009</div>
+        <div class="project-icon">🔐</div>
+        <a href="#" class="project-arrow">↗</a>
+        <div class="project-title">Auth Microservice</div>
+        <p class="project-desc">Drop-in authentication service with OAuth2, magic links, TOTP, session management, and audit logs. Production-hardened.</p>
+        <div class="project-tags">
+          <span class="tag">Node.js</span><span class="tag">JWT</span>
+          <span class="tag">Redis</span><span class="tag">PostgreSQL</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="github-cta reveal">
+    <div class="section-tag" style="margin-bottom:16px">// More on GitHub</div>
+    <p style="color:var(--muted);font-size:.82rem;margin-bottom:28px">
+      Check out my GitHub for more projects, experiments, and contributions.
+    </p>
+    <a href="https://github.com" target="_blank" class="btn btn-outline">◎ View GitHub Profile →</a>
+  </div>
+</div>
+
+<footer>
+  <div>© 2025 <span>Okasha Bukhari</span></div>
+  <nav class="footer-nav">
+    <a href="about.html">About</a><a href="projects.html">Projects</a>
+    <a href="skills.html">Skills</a><a href="experience.html">Experience</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div>Built with ☕ & code</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="shared.js"></script>
+<script>
+function filter(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(card => {
+    const cardCat = card.dataset.cat || '';
+    const show = cat === 'all' || cardCat === cat;
+    card.style.transition = 'opacity .3s, transform .3s';
+    card.style.opacity = show ? '1' : '0.15';
+    card.style.pointerEvents = show ? 'auto' : 'none';
+  });
+}
+</script>
+</body>
+</html>

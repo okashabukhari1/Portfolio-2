@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experience — Okasha Bukhari</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.exp-main {
+  position:relative; z-index:1;
+  padding:72px 48px 100px;
+  display:grid; grid-template-columns:1fr 2fr;
+  gap:80px;
+}
+
+.exp-sidebar { position:sticky; top:120px; height:fit-content; }
+
+.exp-nav { margin-top:40px; }
+.exp-nav-item {
+  display:flex; align-items:center; gap:12px;
+  padding:14px 0; border-bottom:1px solid var(--border);
+  cursor:none; transition:all .3s;
+  text-decoration:none; color:var(--muted); font-size:.75rem;
+}
+.exp-nav-item:hover, .exp-nav-item.active { color:var(--accent); padding-left:8px; }
+.exp-nav-dot {
+  width:6px; height:6px; border-radius:50%;
+  border:1px solid var(--muted); flex-shrink:0; transition:all .3s;
+}
+.exp-nav-item.active .exp-nav-dot, .exp-nav-item:hover .exp-nav-dot {
+  background:var(--accent); border-color:var(--accent);
+  box-shadow: 0 0 10px rgba(0,245,196,.5);
+}
+
+/* Timeline */
+.exp-timeline { }
+.exp-item {
+  padding:40px; border:1px solid var(--border);
+  margin-bottom:16px; position:relative;
+  transition:all .4s; overflow:hidden;
+}
+.exp-item::before {
+  content:''; position:absolute; left:0; top:0; bottom:0;
+  width:2px; background:var(--accent); transform:scaleY(0);
+  transform-origin:top; transition:transform .4s;
+}
+.exp-item:hover::before { transform:scaleY(1); }
+.exp-item:hover { background:rgba(0,245,196,.02); padding-left:52px; border-color:rgba(0,245,196,.2); }
+
+.exp-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px; }
+.exp-date-badge {
+  font-size:.62rem; letter-spacing:.12em; text-transform:uppercase;
+  padding:5px 14px; border:1px solid rgba(0,245,196,.3);
+  color:var(--accent); white-space:nowrap;
+}
+.exp-role {
+  font-family:'Syne',sans-serif; font-size:1.3rem;
+  font-weight:700; margin-bottom:6px; transition:color .3s;
+}
+.exp-item:hover .exp-role { color:var(--accent); }
+.exp-company {
+  font-size:.75rem; color:var(--accent);
+  display:flex; align-items:center; gap:8px; margin-bottom:20px;
+}
+.exp-company-dot { width:4px; height:4px; border-radius:50%; background:var(--accent); }
+
+.exp-desc { font-size:.76rem; color:var(--muted); line-height:1.9; margin-bottom:24px; }
+
+.exp-achievements { list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:24px; }
+.exp-achievements li {
+  font-size:.73rem; color:var(--muted);
+  display:flex; align-items:flex-start; gap:10px; line-height:1.7;
+}
+.exp-achievements li::before { content:'→'; color:var(--accent); flex-shrink:0; margin-top:1px; }
+
+.exp-tags { display:flex; flex-wrap:wrap; gap:8px; }
+.exp-tag {
+  font-size:.62rem; padding:4px 10px;
+  border:1px solid var(--border); color:var(--muted);
+  transition:all .3s;
+}
+.exp-item:hover .exp-tag { border-color:rgba(0,245,196,.25); color:var(--accent); }
+
+/* Education */
+.education {
+  position:relative; z-index:1;
+  padding:0 48px 80px;
+  border-top:1px solid var(--border);
+}
+.edu-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:24px; margin-top:52px;
+}
+.edu-card {
+  padding:36px; border:1px solid var(--border);
+  transition:all .3s; position:relative; overflow:hidden;
+}
+.edu-card::after {
+  content:''; position:absolute; bottom:0; left:0;
+  height:2px; width:0; background:var(--accent); transition:width .4s;
+}
+.edu-card:hover::after { width:100%; }
+.edu-card:hover { border-color:rgba(0,245,196,.25); }
+.edu-icon { font-size:1.8rem; margin-bottom:16px; display:block; }
+.edu-degree {
+  font-family:'Syne',sans-serif; font-size:1.05rem;
+  font-weight:700; margin-bottom:6px; transition:color .3s;
+}
+.edu-card:hover .edu-degree { color:var(--accent); }
+.edu-school { font-size:.75rem; color:var(--accent); margin-bottom:8px; }
+.edu-date { font-size:.68rem; color:var(--muted); margin-bottom:14px; }
+.edu-desc { font-size:.73rem; color:var(--muted); line-height:1.8; }
+
+/* Download CTA */
+.cv-cta {
+  position:relative; z-index:1;
+  padding:72px 48px; text-align:center;
+  border-top:1px solid var(--border);
+  background:linear-gradient(180deg, rgba(0,245,196,.02), transparent);
+}
+
+@media(max-width:860px){
+  .exp-main { grid-template-columns:1fr; padding:48px 24px 64px; }
+  .exp-sidebar { position:static; }
+  .education { padding:0 24px 64px; }
+  .edu-grid { grid-template-columns:1fr; }
+  .cv-cta { padding:56px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="bg-canvas"></canvas>
+
+<nav>
+  <a href="index.html" class="logo">OB/</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="status"><div class="status-dot"></div>Available for hire</div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="about.html">About</a>
+  <a href="projects.html">Projects</a><a href="skills.html">Skills</a>
+  <a href="experience.html">Experience</a><a href="contact.html">Contact</a>
+</div>
+
+<div class="page">
+  <div class="page-hero reveal">
+    <div class="section-tag">// 04 — Experience</div>
+    <h1 class="page-hero-title">Where I've<br><span class="outline">been.</span></h1>
+    <p class="page-hero-sub">5+ years across agencies, startups, and product teams — here's the full story.</p>
+  </div>
+
+  <div class="exp-main">
+    <!-- Sidebar -->
+    <div class="exp-sidebar reveal">
+      <div class="section-tag">// Quick Stats</div>
+      <div style="margin:28px 0;">
+        <div style="margin-bottom:20px">
+          <span style="font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;color:var(--accent)" data-count="5" data-suffix="+">0+</span>
+          <div style="font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:2px">Years Exp.</div>
+        </div>
+        <div style="margin-bottom:20px">
+          <span style="font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;color:var(--accent)" data-count="4" data-suffix="">0</span>
+          <div style="font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:2px">Companies</div>
+        </div>
+        <div>
+          <span style="font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;color:var(--accent)" data-count="50" data-suffix="+">0+</span>
+          <div style="font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:2px">Projects</div>
+        </div>
+      </div>
+      <div class="exp-nav">
+        <a href="#job1" class="exp-nav-item active"><div class="exp-nav-dot"></div>TechVentures Studio</a>
+        <a href="#job2" class="exp-nav-item"><div class="exp-nav-dot"></div>Digital Agency X</a>
+        <a href="#job3" class="exp-nav-item"><div class="exp-nav-dot"></div>Startup Collective</a>
+        <a href="#job4" class="exp-nav-item"><div class="exp-nav-dot"></div>Freelance</a>
+      </div>
+      <div style="margin-top:40px">
+        <a href="#" class="btn btn-outline" style="width:100%;text-align:center;display:block">Download CV →</a>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="exp-timeline">
+      <div class="exp-item reveal" id="job1">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Senior Full-Stack Developer</div>
+            <div class="exp-company"><div class="exp-company-dot"></div>TechVentures Studio · Full-time</div>
+          </div>
+          <div class="exp-date-badge">2023 — Present</div>
+        </div>
+        <p class="exp-desc">Leading the development of B2B SaaS products from architecture to deployment. Working closely with product and design to ship features users love.</p>
+        <ul class="exp-achievements">
+          <li>Architected microservices infrastructure handling 2M+ API requests/day with 99.9% uptime</li>
+          <li>Reduced time-to-deploy by 65% by implementing automated CI/CD pipelines with GitHub Actions</li>
+          <li>Mentored a team of 4 junior developers, improving sprint velocity by 40%</li>
+          <li>Led migration from monolithic Rails app to Next.js + Node.js microservices</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">React</span><span class="exp-tag">Node.js</span>
+          <span class="exp-tag">PostgreSQL</span><span class="exp-tag">AWS</span>
+          <span class="exp-tag">Docker</span><span class="exp-tag">K8s</span>
+        </div>
+      </div>
+
+      <div class="exp-item reveal" id="job2">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Full-Stack Developer</div>
+            <div class="exp-company"><div class="exp-company-dot"></div>Digital Agency X · Full-time</div>
+          </div>
+          <div class="exp-date-badge">2022 — 2023</div>
+        </div>
+        <p class="exp-desc">Built custom web applications for 15+ clients across e-commerce, healthcare, and fintech. Thrived in a fast-paced, deadline-driven environment.</p>
+        <ul class="exp-achievements">
+          <li>Delivered 15 client projects on time and under budget, earning a 4.9/5 client satisfaction score</li>
+          <li>Built a HIPAA-compliant patient management system for a healthcare startup</li>
+          <li>Integrated Stripe, PayPal, and local payment gateways across 6 e-commerce projects</li>
+          <li>Created reusable component library that cut new project setup time by 50%</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Next.js</span><span class="exp-tag">Python</span>
+          <span class="exp-tag">MongoDB</span><span class="exp-tag">Stripe</span>
+          <span class="exp-tag">GCP</span>
+        </div>
+      </div>
+
+      <div class="exp-item reveal" id="job3">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Frontend Developer</div>
+            <div class="exp-company"><div class="exp-company-dot"></div>Startup Collective · Full-time</div>
+          </div>
+          <div class="exp-date-badge">2020 — 2022</div>
+        </div>
+        <p class="exp-desc">Joined an early-stage startup collective building multiple MVPs simultaneously. Wore many hats — from UI engineering to basic DevOps.</p>
+        <ul class="exp-achievements">
+          <li>Built the frontend for 3 MVPs from zero, 2 of which went on to raise seed funding</li>
+          <li>Implemented real-time features using WebSockets, increasing user engagement by 35%</li>
+          <li>Contributed to design system creation, establishing reusable UI patterns across all products</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">React</span><span class="exp-tag">Vue</span>
+          <span class="exp-tag">Socket.io</span><span class="exp-tag">Figma</span>
+        </div>
+      </div>
+
+      <div class="exp-item reveal" id="job4">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Junior Developer & Freelancer</div>
+            <div class="exp-company"><div class="exp-company-dot"></div>Self-Employed · Freelance</div>
+          </div>
+          <div class="exp-date-badge">2019 — 2020</div>
+        </div>
+        <p class="exp-desc">Started my professional journey building websites and small web apps for local businesses and through platforms like Upwork and Fiverr.</p>
+        <ul class="exp-achievements">
+          <li>Completed 25+ freelance projects across various industries with a 5-star average rating</li>
+          <li>Built and launched my first open-source project, gaining 200+ GitHub stars</li>
+          <li>Self-taught React, Node.js, and databases through building real-world projects</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">HTML/CSS</span><span class="exp-tag">JavaScript</span>
+          <span class="exp-tag">WordPress</span><span class="exp-tag">PHP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Education -->
+  <div class="education">
+    <div class="section-tag reveal">// Education</div>
+    <h2 class="section-title reveal">Academic<br>foundation.</h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <span class="edu-icon">🎓</span>
+        <div class="edu-degree">BS Computer Science</div>
+        <div class="edu-school">University of Engineering & Technology</div>
+        <div class="edu-date">2015 — 2019 · GPA 3.7/4.0</div>
+        <p class="edu-desc">Specialized in software engineering and distributed systems. Final year project: real-time collaborative code editor with 50+ active users during launch.</p>
+      </div>
+      <div class="edu-card reveal">
+        <span class="edu-icon">🏫</span>
+        <div class="edu-degree">FSc Pre-Engineering</div>
+        <div class="edu-school">Punjab College of Science</div>
+        <div class="edu-date">2013 — 2015 · A Grade</div>
+        <p class="edu-desc">Developed strong mathematical and analytical foundations that later proved invaluable in algorithm design and system architecture.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV CTA -->
+  <div class="cv-cta">
+    <div class="reveal">
+      <div class="section-tag" style="margin-bottom:16px">// Want the full picture?</div>
+      <h2 class="section-title" style="margin-bottom:20px">Get my<br>full resume.</h2>
+      <p style="color:var(--muted);font-size:.82rem;margin-bottom:36px">
+        Download my complete CV with references, detailed project descriptions, and everything else.
+      </p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="#" class="btn btn-primary">Download CV (PDF) →</a>
+        <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>© 2025 <span>Okasha Bukhari</span></div>
+  <nav class="footer-nav">
+    <a href="about.html">About</a><a href="projects.html">Projects</a>
+    <a href="skills.html">Skills</a><a href="experience.html">Experience</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div>Built with ☕ & code</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="shared.js"></script>
+<script>
+// Highlight sidebar nav on scroll
+const navItems = document.querySelectorAll('.exp-nav-item');
+const jobs = document.querySelectorAll('.exp-item[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  jobs.forEach(job => {
+    if (window.scrollY >= job.offsetTop - 200) current = job.id;
+  });
+  navItems.forEach(item => {
+    item.classList.toggle('active', item.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>

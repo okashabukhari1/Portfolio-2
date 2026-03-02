@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Okasha Bukhari</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; padding: 80px 48px;
+  position: relative; z-index: 1;
+}
+
+/* Card 3D */
+.card-3d-wrap { perspective: 900px; }
+.card-3d {
+  background: linear-gradient(135deg, rgba(0,245,196,.05), rgba(123,97,255,.05));
+  border: 1px solid var(--border); padding: 44px;
+  transform-style: preserve-3d;
+  transition: transform .12s ease; position: relative; overflow: hidden;
+}
+.card-3d::before {
+  content: ''; position: absolute; top:-50%; left:-50%;
+  width:200%; height:200%;
+  background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(0,245,196,.08), transparent 60%);
+  pointer-events: none;
+}
+.profile-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800;
+  color: var(--bg); margin-bottom: 28px;
+  box-shadow: 0 0 40px rgba(0,245,196,.3);
+  animation: float 5s ease-in-out infinite;
+}
+.card-name {
+  font-family: 'Syne', sans-serif; font-size: 1.6rem;
+  font-weight: 800; margin-bottom: 6px;
+}
+.card-role { font-size: .75rem; color: var(--accent); margin-bottom: 28px; }
+.info-row {
+  display: flex; gap: 12px; align-items: center;
+  font-size: .72rem; color: var(--muted); margin-bottom: 10px;
+}
+.info-row .label { color: var(--accent); min-width: 80px; }
+.divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+/* About text */
+.about-text-block { font-size: .82rem; color: var(--muted); line-height: 2; }
+.about-text-block p + p { margin-top: 20px; }
+.highlight { color: var(--accent); }
+
+/* Terminal */
+.terminal {
+  margin-top: 40px; background: rgba(0,0,0,.4);
+  border: 1px solid var(--border); padding: 28px;
+}
+.terminal-title {
+  font-size: .62rem; letter-spacing: .15em; color: var(--muted);
+  text-transform: uppercase; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.terminal-title::before {
+  content: '●●●'; letter-spacing: 4px; color: var(--accent); font-size: .6rem;
+}
+.t-line { font-size: .75rem; line-height: 2; }
+.t-prompt { color: var(--accent); }
+.t-cmd { color: var(--text); }
+.t-out { color: var(--muted); padding-left: 20px; }
+.t-cursor {
+  display: inline-block; width: 8px; height: 13px;
+  background: var(--accent); animation: pulse 1s infinite; vertical-align: -2px;
+}
+
+/* Values */
+.values { position: relative; z-index:1; padding: 0 48px 80px; }
+.values-grid {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 1px; background: var(--border); border: 1px solid var(--border);
+  margin-top: 52px;
+}
+.value-card {
+  background: var(--bg); padding: 36px; transition: background .3s;
+}
+.value-card:hover { background: #080d18; }
+.value-num {
+  font-family:'Syne',sans-serif; font-size: 2.5rem;
+  font-weight: 800; color: var(--accent);
+  -webkit-text-stroke: 1px var(--accent); color: transparent;
+  display: block; margin-bottom: 16px;
+}
+.value-card:hover .value-num { color: var(--accent); -webkit-text-stroke: none; }
+.value-title { font-family:'Syne',sans-serif; font-size:.95rem; font-weight:700; margin-bottom:10px; }
+.value-desc { font-size:.72rem; color:var(--muted); line-height:1.8; }
+
+/* Timeline */
+.journey { position:relative; z-index:1; padding:80px 48px; border-top:1px solid var(--border); }
+.timeline { margin-top: 52px; position: relative; }
+.timeline::before {
+  content:''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 1px; background: var(--border);
+}
+.t-item {
+  padding: 0 0 48px 48px; position: relative;
+  transition: all .3s;
+}
+.t-item:last-child { padding-bottom: 0; }
+.t-item::before {
+  content:''; position:absolute; left:-4px; top:6px;
+  width:9px; height:9px; border-radius:50%;
+  background:var(--bg); border:2px solid var(--accent);
+  transition: all .3s;
+}
+.t-item:hover::before { background: var(--accent); box-shadow: 0 0 16px rgba(0,245,196,.5); }
+.t-date { font-size:.65rem; color:var(--accent); letter-spacing:.15em; margin-bottom:10px; }
+.t-title { font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:6px; }
+.t-desc { font-size:.75rem; color:var(--muted); line-height:1.85; max-width:560px; }
+
+@media(max-width:860px){
+  .about-grid { grid-template-columns:1fr; padding:48px 24px; gap:48px; }
+  .values { padding:0 24px 64px; }
+  .values-grid { grid-template-columns:1fr 1fr; }
+  .journey { padding:64px 24px; }
+  .t-item { padding-left:32px; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="bg-canvas"></canvas>
+
+<nav>
+  <a href="index.html" class="logo">OB/</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="status"><div class="status-dot"></div>Available for hire</div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="about.html">About</a>
+  <a href="projects.html">Projects</a><a href="skills.html">Skills</a>
+  <a href="experience.html">Experience</a><a href="contact.html">Contact</a>
+</div>
+
+<div class="page">
+  <div class="page-hero reveal">
+    <div class="section-tag">// 01 — About Me</div>
+    <h1 class="page-hero-title">The person<br>behind the <span class="outline">code.</span></h1>
+    <p class="page-hero-sub">Developer, problem-solver, and lifelong learner based in Pakistan — passionate about building things that genuinely matter.</p>
+  </div>
+
+  <div class="about-grid">
+    <!-- Left: Card -->
+    <div class="reveal">
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <div class="profile-avatar">OB</div>
+          <div class="card-name">Okasha Bukhari</div>
+          <div class="card-role">Full-Stack Developer · Open Source Enthusiast</div>
+          <div class="divider"></div>
+          <div class="info-row"><span class="label">Location</span>Pakistan 🇵🇰</div>
+          <div class="info-row"><span class="label">Timezone</span>PKT (UTC +5)</div>
+          <div class="info-row"><span class="label">Email</span>okasha@example.com</div>
+          <div class="info-row"><span class="label">Languages</span>Urdu, English</div>
+          <div class="info-row"><span class="label">Status</span><span style="color:var(--accent)">● Open to work</span></div>
+          <div class="divider"></div>
+          <a href="contact.html" class="btn btn-primary" style="width:100%;text-align:center;display:block">Hire Me →</a>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-title">terminal</div>
+        <div class="t-line"><span class="t-prompt">~$</span> <span class="t-cmd">okasha --info</span></div>
+        <div class="t-line t-out">→ Coding since 2019</div>
+        <div class="t-line t-out">→ 50+ projects delivered</div>
+        <div class="t-line t-out">→ Open source contributor</div>
+        <div class="t-line t-out">→ Remote-first mindset</div>
+        <div class="t-line" style="margin-top:12px"><span class="t-prompt">~$</span> <span class="t-cursor"></span></div>
+      </div>
+    </div>
+
+    <!-- Right: Text -->
+    <div class="reveal">
+      <div class="section-tag">// My Story</div>
+      <h2 class="section-title">Code is<br>my craft.</h2>
+      <div class="about-text-block">
+        <p>
+          I'm <span class="highlight">Okasha Bukhari</span> — a full-stack developer from Pakistan who fell in love with programming the moment I saw a browser respond to my first line of JavaScript. That spark never left.
+        </p>
+        <p>
+          Over the last <span class="highlight">5+ years</span>, I've designed and built everything from scrappy MVPs to production systems handling millions of requests. I believe great software is invisible — it just works, effortlessly, for the humans using it.
+        </p>
+        <p>
+          My stack spans the full spectrum: reactive frontends with <span class="highlight">React & Next.js</span>, scalable APIs with <span class="highlight">Node.js & Python</span>, and cloud infrastructure on <span class="highlight">AWS & GCP</span>. I care deeply about performance, accessibility, and developer experience.
+        </p>
+        <p>
+          When I'm not pushing commits, you'll find me exploring new frameworks, contributing to open source, writing about tech, or mentoring upcoming developers in my community.
+        </p>
+      </div>
+      <div style="margin-top:40px; display:flex; gap:16px; flex-wrap:wrap;">
+        <a href="projects.html" class="btn btn-primary">See My Work →</a>
+        <a href="#" class="btn btn-outline">Download CV</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- VALUES -->
+  <div class="values">
+    <div class="section-tag reveal">// Principles</div>
+    <h2 class="section-title reveal">What drives<br>my work.</h2>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <span class="value-num">01</span>
+        <div class="value-title">Quality Over Speed</div>
+        <p class="value-desc">I'd rather ship once correctly than iterate endlessly on a shaky foundation.</p>
+      </div>
+      <div class="value-card reveal">
+        <span class="value-num">02</span>
+        <div class="value-title">User-First Thinking</div>
+        <p class="value-desc">Every technical decision flows from what makes the human experience better.</p>
+      </div>
+      <div class="value-card reveal">
+        <span class="value-num">03</span>
+        <div class="value-title">Continuous Learning</div>
+        <p class="value-desc">The tech landscape evolves fast. Staying curious is non-negotiable.</p>
+      </div>
+      <div class="value-card reveal">
+        <span class="value-num">04</span>
+        <div class="value-title">Radical Transparency</div>
+        <p class="value-desc">Honest communication and clear documentation make teams 10x more effective.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOURNEY -->
+  <div class="journey">
+    <div class="section-tag reveal">// My Journey</div>
+    <h2 class="section-title reveal">How I got<br>here.</h2>
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="t-date">2019</div>
+        <div class="t-title">The Beginning</div>
+        <p class="t-desc">Built my first website with raw HTML/CSS/JS. Fell down the rabbit hole and never came back. Started freelancing on small client projects.</p>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-date">2020</div>
+        <div class="t-title">Going Full-Stack</div>
+        <p class="t-desc">Learned React, Node.js, and databases. Joined a startup collective as a junior developer and shipped my first real production application.</p>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-date">2022</div>
+        <div class="t-title">Agency Life</div>
+        <p class="t-desc">Joined a digital agency managing 15+ concurrent client projects across e-commerce, healthcare, and fintech — learning to deliver fast and right.</p>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-date">2023 — Now</div>
+        <div class="t-title">Senior Developer</div>
+        <p class="t-desc">Leading product development at a tech venture studio, architecting systems, mentoring developers, and exploring the frontier of AI-powered tools.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>© 2025 <span>Okasha Bukhari</span></div>
+  <nav class="footer-nav">
+    <a href="about.html">About</a><a href="projects.html">Projects</a>
+    <a href="skills.html">Skills</a><a href="experience.html">Experience</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div>Built with ☕ & code</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="shared.js"></script>
+</body>
+</html>
